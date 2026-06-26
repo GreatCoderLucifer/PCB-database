@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCB Career Database — India's Most Complete Career Guide for Class 12 PCB Students</title>
+<meta name="description" content="Comprehensive AI-powered career profiles for 60+ PCB courses. Salaries, foreign opportunities, government jobs, entrepreneurship & more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:       #1a1a2e;
+  --ink2:      #4a4a6a;
+  --ink3:      #8888aa;
+  --page:      #f7f7fb;
+  --card:      #ffffff;
+  --border:    #e2e2ee;
+  --border2:   #c8c8e0;
+  --accent:    #3b5bdb;
+  --accent-lt: #e8edff;
+  --accent-dk: #2645c4;
+  --green:     #0a7c4f;
+  --green-lt:  #e6f7f1;
+  --amber:     #b45309;
+  --amber-lt:  #fef3cd;
+  --red:       #b91c1c;
+  --red-lt:    #fee2e2;
+  --radius:    10px;
+  --radius-lg: 16px;
+  --shadow:    0 1px 3px rgba(30,30,80,.08), 0 4px 16px rgba(30,30,80,.06);
+  --shadow-lg: 0 4px 24px rgba(30,30,80,.12), 0 2px 8px rgba(30,30,80,.08);
+  font-size: 15px;
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ─── API KEY MODAL ─────────────────────────────────────────── */
+#apiModal {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15,15,40,.7);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#apiModal.hidden { display: none; }
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.modal-logo {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.modal-logo span { color: var(--accent); }
+.modal-tagline { font-size: 13px; color: var(--ink3); margin-bottom: 28px; }
+.modal-box h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.modal-box p { font-size: 13px; color: var(--ink2); line-height: 1.7; margin-bottom: 20px; }
+.modal-box label { display: block; font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; letter-spacing: .03em; text-transform: uppercase; }
+.modal-box input[type="password"], .modal-box input[type="text"] {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px; font-family: 'Inter', sans-serif;
+  color: var(--ink); background: var(--page);
+  outline: none; transition: border-color .2s;
+}
+.modal-box input:focus { border-color: var(--accent); background: #fff; }
+.modal-note {
+  font-size: 12px; color: var(--ink3);
+  margin-top: 10px; margin-bottom: 24px;
+  display: flex; gap: 6px; align-items: flex-start;
+}
+.modal-note svg { flex-shrink: 0; margin-top: 1px; }
+.btn-primary {
+  width: 100%; padding: 12px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius);
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background .2s, transform .1s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary:hover { background: var(--accent-dk); }
+.btn-primary:active { transform: scale(.99); }
+.modal-links { margin-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; }
+.modal-links a { font-size: 12px; color: var(--accent); text-decoration: none; }
+.modal-links a:hover { text-decoration: underline; }
+
+/* ─── TOPBAR ────────────────────────────────────────────────── */
+#app { display: none; flex-direction: column; height: 100vh; overflow: hidden; }
+#app.ready { display: flex; }
+
+.topbar {
+  height: 56px; flex-shrink: 0;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 16px;
+  box-shadow: 0 1px 0 var(--border);
+}
+.topbar-logo {
+  font-family: 'Lora', serif;
+  font-size: 17px; font-weight: 600;
+  color: var(--ink); white-space: nowrap;
+}
+.topbar-logo span { color: var(--accent); }
+.topbar-divider { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+.topbar-sub { font-size: 12px; color: var(--ink3); white-space: nowrap; }
+.topbar-spacer { flex: 1; }
+.topbar-stats { display: flex; gap: 10px; }
+.stat-chip {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--accent-lt); color: var(--accent);
+  border: 1px solid #ccd5ff;
+  white-space: nowrap;
+}
+.btn-key {
+  font-size: 12px; padding: 6px 12px;
+  background: var(--page); color: var(--ink2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  display: flex; align-items: center; gap: 5px;
+  transition: background .15s;
+}
+.btn-key:hover { background: var(--border); }
+.topbar-progress {
+  height: 3px; position: absolute; top: 56px; left: 0;
+  background: var(--accent); width: 0%;
+  transition: width .4s ease; pointer-events: none;
+  z-index: 10;
+}
+
+/* ─── LAYOUT ────────────────────────────────────────────────── */
+.layout {
+  flex: 1; display: flex; overflow: hidden;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────── */
+.sidebar {
+  width: 280px; flex-shrink: 0;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-search {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.search-wrap {
+  position: relative;
+}
+.search-wrap svg {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--ink3); pointer-events: none;
+}
+.search-wrap input {
+  width: 100%; padding: 8px 10px 8px 34px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px; font-family: 'Inter', sans-serif;
+  color: var(--ink); background: var(--page);
+  outline: none; transition: border-color .2s;
+}
+.search-wrap input:focus { border-color: var(--accent); background: #fff; }
+.search-wrap input::placeholder { color: var(--ink3); }
+
+.sidebar-scroll {
+  flex: 1; overflow-y: auto; padding-bottom: 16px;
+}
+
+.cat-block { border-bottom: 1px solid var(--border); }
+.cat-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink3);
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; user-select: none;
+  background: var(--page);
+  transition: background .15s;
+}
+.cat-header:hover { background: #eeeef8; }
+.cat-emoji { font-size: 14px; }
+.cat-name { flex: 1; }
+.cat-badge {
+  font-size: 10px; padding: 2px 7px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; color: var(--ink3);
+  font-weight: 500;
+}
+.cat-arrow {
+  transition: transform .2s;
+  font-size: 10px; color: var(--ink3);
+}
+.cat-block.collapsed .cat-arrow { transform: rotate(-90deg); }
+.cat-block.collapsed .course-list { display: none; }
+
+.course-list { padding: 4px 0; }
+.course-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px 7px 32px;
+  font-size: 13px; color: var(--ink2);
+  cursor: pointer; border-radius: 0;
+  transition: background .1s, color .1s;
+  border-left: 3px solid transparent;
+  line-height: 1.4;
+}
+.course-item:hover { background: var(--accent-lt); color: var(--ink); }
+.course-item.active {
+  background: var(--accent-lt);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+.course-item .done-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0; margin-left: auto;
+  display: none;
+}
+.course-item.done .done-dot { display: block; }
+
+/* ─── MAIN PANEL ─────────────────────────────────────────────── */
+.main {
+  flex: 1; overflow-y: auto;
+  padding: 0;
+  background: var(--page);
+}
+
+/* ─── WELCOME STATE ──────────────────────────────────────────── */
+.welcome {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: calc(100vh - 56px);
+  text-align: center; padding: 40px 24px;
+}
+.welcome-hero {
+  font-family: 'Lora', serif;
+  font-size: 34px; font-weight: 600;
+  color: var(--ink); margin-bottom: 12px;
+  line-height: 1.25;
+}
+.welcome-hero em { color: var(--accent); font-style: normal; }
+.welcome-desc {
+  font-size: 15px; color: var(--ink2);
+  max-width: 480px; line-height: 1.7; margin-bottom: 32px;
+}
+.welcome-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 36px; max-width: 560px; width: 100%;
+}
+.welcome-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 12px; text-align: center;
+  box-shadow: var(--shadow);
+}
+.ws-num { font-size: 22px; font-weight: 700; color: var(--accent); font-family: 'Lora', serif; }
+.ws-lbl { font-size: 11px; color: var(--ink3); margin-top: 3px; line-height: 1.3; }
+.welcome-cta {
+  background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius);
+  padding: 13px 28px; font-size: 15px; font-weight: 600;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: background .2s;
+}
+.welcome-cta:hover { background: var(--accent-dk); }
+.welcome-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; margin-top: 24px; max-width: 500px;
+}
+.welcome-tag {
+  font-size: 12px; padding: 4px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 20px; color: var(--ink3);
+  background: var(--card);
+}
+
+/* ─── LOADING STATE ──────────────────────────────────────────── */
+.loading-view {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: calc(100vh - 56px); gap: 20px;
+  padding: 40px;
+}
+.spinner {
+  width: 44px; height: 44px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-name {
+  font-family: 'Lora', serif;
+  font-size: 20px; font-weight: 600; color: var(--ink);
+}
+.loading-steps { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.loading-step {
+  font-size: 13px; color: var(--ink3);
+  display: flex; align-items: center; gap: 8px;
+}
+.loading-step.active { color: var(--accent); }
+.step-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--border);
+}
+.loading-step.active .step-dot { background: var(--accent); }
+
+/* ─── ERROR STATE ────────────────────────────────────────────── */
+.error-view {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: calc(100vh - 56px); gap: 16px;
+  padding: 40px; text-align: center;
+}
+.error-icon { font-size: 40px; }
+.error-title { font-size: 18px; font-weight: 600; color: var(--red); }
+.error-msg { font-size: 14px; color: var(--ink2); max-width: 400px; line-height: 1.6; }
+.btn-retry {
+  padding: 10px 24px;
+  background: var(--red-lt); color: var(--red);
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius);
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+}
+
+/* ─── PROFILE ────────────────────────────────────────────────── */
+.profile-wrap { padding: 28px 36px 60px; max-width: 880px; }
+
+.profile-topbar {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px; gap: 16px;
+  flex-wrap: wrap;
+}
+.profile-title-area {}
+.profile-eyebrow {
+  font-size: 11px; font-weight: 600;
+  color: var(--accent); text-transform: uppercase;
+  letter-spacing: .08em; margin-bottom: 4px;
+}
+.profile-title {
+  font-family: 'Lora', serif;
+  font-size: 26px; font-weight: 600;
+  color: var(--ink); line-height: 1.2;
+}
+.profile-meta-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+}
+.meta-tag {
+  font-size: 12px; padding: 3px 10px;
+  border-radius: 20px; border: 1px solid var(--border);
+  color: var(--ink2); background: var(--card);
+}
+.profile-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn-action {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: var(--radius);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: background .15s;
+  border: 1px solid var(--border);
+}
+.btn-dl {
+  background: var(--accent); color: #fff;
+  border-color: var(--accent);
+}
+.btn-dl:hover { background: var(--accent-dk); border-color: var(--accent-dk); }
+.btn-regen {
+  background: var(--card); color: var(--ink2);
+}
+.btn-regen:hover { background: var(--page); }
+.btn-copy {
+  background: var(--card); color: var(--ink2);
+}
+.btn-copy:hover { background: var(--page); }
+
+/* ─── PROFILE BODY MARKDOWN ──────────────────────────────────── */
+.profile-body {
+  font-size: 14px; line-height: 1.75; color: var(--ink2);
+}
+.profile-body h1 {
+  font-family: 'Lora', serif;
+  font-size: 20px; font-weight: 600; color: var(--ink);
+  margin: 36px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  display: flex; align-items: center; gap: 10px;
+}
+.profile-body h1 .sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+}
+.profile-body h2 {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  margin: 24px 0 8px;
+}
+.profile-body h3 {
+  font-size: 13px; font-weight: 600; color: var(--ink2);
+  margin: 16px 0 6px; text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.profile-body p { margin-bottom: 10px; }
+.profile-body strong { font-weight: 600; color: var(--ink); }
+.profile-body em { font-style: italic; }
+
+.profile-body ul, .profile-body ol {
+  margin: 8px 0 12px 20px;
+}
+.profile-body li { margin-bottom: 4px; }
+.profile-body ul li::marker { color: var(--accent); }
+
+.profile-body table {
+  width: 100%; border-collapse: collapse;
+  margin: 12px 0 20px; font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.profile-body th {
+  background: var(--accent-lt);
+  color: var(--accent-dk);
+  font-weight: 600; text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid #c5d2ff;
+  font-size: 12px; text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.profile-body td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--ink2);
+}
+.profile-body tr:last-child td { border-bottom: none; }
+.profile-body tbody tr:nth-child(even) td { background: #fafafe; }
+.profile-body tbody tr:hover td { background: var(--accent-lt); }
+
+.rating-star { color: #f59e0b; font-size: 15px; }
+.rating-empty { color: #d1d5db; font-size: 15px; }
+
+/* section cards for visual separation */
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ─── FOOTER NOTE ───────────────────────────────────────────── */
+.profile-footer {
+  margin-top: 40px; padding: 20px 28px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px; color: var(--ink3); line-height: 1.6;
+}
+
+/* ─── MOBILE ─────────────────────────────────────────────────── */
+.mob-menu-btn {
+  display: none; background: none; border: none;
+  cursor: pointer; padding: 4px; color: var(--ink2);
+}
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,15,40,.4); z-index: 99;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed; top: 56px; left: 0; bottom: 0;
+    z-index: 100; transform: translateX(-100%);
+    transition: transform .25s ease; width: 280px;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.visible { display: block; }
+  .mob-menu-btn { display: flex; }
+  .topbar-stats { display: none; }
+  .topbar-sub { display: none; }
+  .profile-wrap { padding: 20px 16px 40px; }
+  .welcome-grid { grid-template-columns: repeat(2, 1fr); }
+  .welcome-hero { font-size: 26px; }
+  .btn-action span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── API KEY MODAL ─────────────────────────────────────── -->
+<div id="apiModal">
+  <div class="modal-box">
+    <div class="modal-logo">PCB Career <span>Database</span></div>
+    <div class="modal-tagline">India's most complete career guide for Class 12 PCB students</div>
+    <h2>Enter your Anthropic API Key</h2>
+    <p>This tool uses Claude AI to generate detailed career profiles. Your API key is stored only in your browser — it never leaves your device or goes to any server other than Anthropic's.</p>
+    <label for="apiKeyInput">Anthropic API Key</label>
+    <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off" />
+    <div class="modal-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Your key is stored in <strong>localStorage</strong> on your device only. It is sent directly to <strong>api.anthropic.com</strong> — not to any third-party server.
+    </div>
+    <button class="btn-primary" onclick="saveApiKey()">Start Using the Database →</button>
+    <div class="modal-links">
+      <a href="https://console.anthropic.com/settings/keys" target="_blank">Get an API key →</a>
+      <a href="https://www.anthropic.com/pricing" target="_blank">API Pricing →</a>
+      <a href="https://github.com" target="_blank">View Source on GitHub →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN APP ───────────────────────────────────────────── -->
+<div id="app">
+  <div style="position:relative;">
+    <div class="topbar">
+      <button class="mob-menu-btn" onclick="toggleSidebar()" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-logo">PCB Career <span>Database</span></div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-sub">Class 12 PCB → Career Handbook</div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-stats">
+        <span class="stat-chip">60+ Courses</span>
+        <span class="stat-chip">AI-Powered</span>
+        <span class="stat-chip">India & Abroad</span>
+      </div>
+      <button class="btn-key" onclick="changeApiKey()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        API Key
+      </button>
+    </div>
+    <div class="topbar-progress" id="topProgress"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sideOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search courses…" oninput="filterCourses()" />
+        </div>
+      </div>
+      <div class="sidebar-scroll" id="sidebarScroll"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main" id="mainPanel">
+      <!-- WELCOME -->
+      <div class="welcome" id="viewWelcome">
+        <div class="welcome-hero">Your <em>complete</em> career guide<br>after Class 12 PCB</div>
+        <div class="welcome-desc">Select any course from the left panel. The AI researches and generates a 2,500–3,000 word career profile covering 20 sections — salaries, foreign scope, government jobs, and more.</div>
+        <div class="welcome-grid">
+          <div class="welcome-stat"><div class="ws-num">60+</div><div class="ws-lbl">PCB Courses</div></div>
+          <div class="welcome-stat"><div class="ws-num">20</div><div class="ws-lbl">Sections per profile</div></div>
+          <div class="welcome-stat"><div class="ws-num">14</div><div class="ws-lbl">Countries covered</div></div>
+          <div class="welcome-stat"><div class="ws-num">∞</div><div class="ws-lbl">Students helped</div></div>
+        </div>
+        <button class="welcome-cta" onclick="clickFirstCourse()">Start with B.Sc Nursing →</button>
+        <div class="welcome-tags">
+          <span class="welcome-tag">Salary Tables</span>
+          <span class="welcome-tag">Foreign Opportunities</span>
+          <span class="welcome-tag">Government Jobs</span>
+          <span class="welcome-tag">Entrepreneurship</span>
+          <span class="welcome-tag">Career Progression</span>
+          <span class="welcome-tag">Specializations</span>
+          <span class="welcome-tag">Future Scope</span>
+          <span class="welcome-tag">MBA Options</span>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-view" id="viewLoading" style="display:none;">
+        <div class="spinner"></div>
+        <div class="loading-name" id="loadingName">B.Sc Nursing</div>
+        <div class="loading-steps">
+          <div class="loading-step active" id="lstep1"><div class="step-dot"></div>Researching course details & fees…</div>
+          <div class="loading-step" id="lstep2"><div class="step-dot"></div>Compiling salary data for India…</div>
+          <div class="loading-step" id="lstep3"><div class="step-dot"></div>Analysing foreign career markets…</div>
+          <div class="loading-step" id="lstep4"><div class="step-dot"></div>Evaluating government job pathways…</div>
+        </div>
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-view" id="viewError" style="display:none;">
+        <div class="error-icon">⚠️</div>
+        <div class="error-title">Generation failed</div>
+        <div class="error-msg" id="errorMsg">Something went wrong. Check your API key and try again.</div>
+        <button class="btn-retry" onclick="retryGen()">Try Again</button>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="viewProfile" style="display:none;">
+        <div class="profile-wrap">
+          <div class="profile-topbar">
+            <div class="profile-title-area">
+              <div class="profile-eyebrow">Career Profile</div>
+              <div class="profile-title" id="profileTitle">B.Sc Nursing</div>
+              <div class="profile-meta-row">
+                <span class="meta-tag">20 Sections</span>
+                <span class="meta-tag">India & Abroad</span>
+                <span class="meta-tag">AI-researched</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="btn-action btn-copy" onclick="copyProfile()" title="Copy as text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+              <button class="btn-action btn-regen" onclick="regenCurrent()" title="Regenerate">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                <span>Regenerate</span>
+              </button>
+              <button class="btn-action btn-dl" onclick="downloadProfile()" title="Download as HTML">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+          <div class="profile-body" id="profileBody"></div>
+          <div class="profile-footer">
+            ⚡ Generated by Claude AI (Anthropic) · Data is for informational purposes only · Salaries are approximate and vary by city, institution, and individual · Always verify current data from official sources · PCB Career Database is open-source and free to use
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─────────────────────────────────────────────────── */
+const COURSES = [
+  { cat: "Allied Healthcare", emoji: "🏥", list: [
+    "B.Sc Nursing","BMLT (Bachelor of Medical Laboratory Technology)",
+    "B.Sc Radiology & Imaging Technology","B.Sc Operation Theatre Technology",
+    "B.Sc Anaesthesia Technology","B.Sc Dialysis Technology",
+    "B.Sc Cardiac Care Technology","B.Sc Perfusion Technology",
+    "B.Sc Emergency & Trauma Care","B.Sc Renal Dialysis Technology",
+    "B.Sc Respiratory Therapy","B.Sc Neurophysiology Technology",
+    "B.Sc Physician Assistant","B.Sc Audiology & Speech Language Pathology",
+    "Bachelor of Optometry (B.Optom)","Bachelor of Occupational Therapy (BOT)",
+    "Bachelor of Physiotherapy (BPT)"
+  ]},
+  { cat: "Pharmacy", emoji: "💊", list: ["B.Pharm","D.Pharm","Pharm.D"] },
+  { cat: "Life Sciences", emoji: "🔬", list: [
+    "B.Sc Biotechnology","B.Sc Microbiology","B.Sc Biochemistry",
+    "B.Sc Biomedical Science","B.Sc Genetics","B.Sc Molecular Biology",
+    "B.Sc Bioinformatics","B.Sc Life Sciences","B.Sc Cell Biology","B.Sc Human Biology"
+  ]},
+  { cat: "Research-Oriented", emoji: "🧪", list: [
+    "B.Sc Clinical Research","B.Sc Clinical Embryology","B.Sc Biomedical Research",
+    "BS-MS Integrated Biology","Integrated M.Sc Life Sciences"
+  ]},
+  { cat: "Psychology", emoji: "🧠", list: [
+    "B.A Psychology","B.Sc Psychology","Clinical Psychology (PG Specialization)"
+  ]},
+  { cat: "Nutrition & Food", emoji: "🍎", list: [
+    "B.Sc Nutrition & Dietetics","B.Sc Food Science",
+    "B.Sc Food Technology","B.Sc Food Nutrition"
+  ]},
+  { cat: "Forensic & Crime Science", emoji: "🔍", list: [
+    "B.Sc Forensic Science","B.Sc Forensic Biology"
+  ]},
+  { cat: "Agriculture & Environment", emoji: "🌿", list: [
+    "B.Sc Agriculture","B.Sc Horticulture","B.Sc Forestry",
+    "B.Sc Fisheries Science","B.Sc Sericulture","B.Sc Dairy Technology"
+  ]},
+  { cat: "Animal Science", emoji: "🐄", list: [
+    "B.Sc Animal Science","B.Sc Dairy Science",
+    "B.Sc Poultry Science","B.Sc Veterinary Technology"
+  ]},
+  { cat: "Beauty & Wellness", emoji: "💄", list: [
+    "B.Sc Cosmetology","B.Sc Aesthetic Science","Bachelor in Cosmetic Technology"
+  ]},
+  { cat: "Healthcare Management", emoji: "📋", list: [
+    "Bachelor of Hospital Management (BHM)",
+    "Bachelor of Hospital Administration (BHA)",
+    "Bachelor of Health Administration"
+  ]},
+  { cat: "Dental", emoji: "🦷", list: ["BDS (Bachelor of Dental Surgery)"] },
+  { cat: "AYUSH", emoji: "🌿", list: [
+    "BAMS (Ayurvedic Medicine & Surgery)","BHMS (Homoeopathic Medicine & Surgery)",
+    "BUMS (Unani Medicine & Surgery)","BSMS (Siddha Medicine & Surgery)",
+    "BNYS (Naturopathy & Yogic Sciences)"
+  ]},
+  { cat: "Veterinary", emoji: "🐾", list: ["BVSc & AH (Veterinary Science & Animal Husbandry)"] }
+];
+
+const SYSTEM_PROMPT = `You are an expert career researcher, education consultant, and labor market analyst specialising in Indian education and career guidance.
+
+Generate a comprehensive, accurate, and deeply researched career profile for the given PCB (Physics, Chemistry, Biology) course taken after Class 12 in India.
+
+OUTPUT FORMAT: Use clean Markdown. Use ## for main section headings, ### for sub-headings. Use tables wherever possible. Be specific and practical — no vague statements.
+
+SECTIONS (all 20 are mandatory, never skip any):
+
+## 1. Basic Information
+Include: Full Form, Duration, Eligibility, PCB Required (Yes/No), NEET Required (Yes/No), Other Entrance Exams, Internship Included (Yes/No).
+Table of fees:
+| College Type | Average Fees |
+|---|---|
+| Government Colleges | |
+| Private Colleges | |
+| Top Colleges (specific names) | |
+
+## 2. About the Course
+Explain what students study, practical skills learned, industries that hire graduates, and whether the course is future-proof. Write in simple English suitable for a Class 12 student.
+
+## 3. Career Opportunities in India
+List ALL major job roles. For each role mention: Responsibilities, Typical Employers, Work Environment, Government Opportunities, Private Opportunities, Remote Opportunities. Use a structured table.
+
+## 4. Career Progression
+Full career ladder from Intern to Founder/Owner. Use arrow symbols. Mention approximate years at each level.
+Example format:
+**Intern** (0–1 year) → **Junior** (1–3 years) → ... → **Founder/Owner**
+
+## 5. Salary Progression in India
+| Designation | Experience | Lowest Salary | Average Salary | Highest Salary | Top Companies Paying |
+|---|---|---|---|---|---|
+(All salaries in LPA — Lakhs Per Annum)
+
+## 6. Foreign Career Opportunities
+For each country (USA, Canada, Australia, UK, Germany, New Zealand, Ireland, Singapore, UAE, Saudi Arabia, Qatar, Other Europe):
+| Country | Demand | Avg Salary | Highest Salary | Licensing Required | Language Req | PR Possible | Ease of Migration (1–10) | Recommendation |
+
+## 7. Salary Abroad
+| Country | Entry Salary | Average Salary | Highest Salary | Currency | Approx INR Equivalent |
+
+## 8. How to Increase Salary
+List every possible method with brief explanation: Experience, Certifications, MBA, Specialization, Government Job, Foreign Migration, Private Sector, Own Clinic/Lab, Research, Teaching, Management, Consulting, Freelancing, International License, Digital Business, Online Consultation, etc.
+
+## 9. Best Specializations
+| Specialization | Duration | Avg Salary (LPA) | Highest Salary (LPA) | Demand | Future Scope |
+
+## 10. Higher Studies
+List all options: Master's degrees (MSc, MTech, MPT, MD-equivalent), PhD, PG Diplomas, Certifications, International Degrees. Mention duration and where to pursue each.
+
+## 11. MBA Options
+Is MBA beneficial for this field? If yes, list the best MBA specializations: Hospital Management, Healthcare Management, Operations, Marketing, Finance, HR, International Business, General MBA, MBA from IIM, MBA Abroad. Mention expected salary increase after MBA.
+
+## 12. Top Recruiters
+Separate tables for: Government, Private, Hospitals, Research Institutes, NGOs, Healthcare Chains, Startups, International Organizations.
+
+## 13. Entrepreneurship
+List business options graduates can start:
+| Business Type | Investment Required | Potential Revenue | Difficulty |
+(Investment categories: Low = under ₹5L, Medium = ₹5L–50L, High = above ₹50L)
+
+## 14. Government Jobs
+List all government departments/bodies: UPSC, SSC, State PSC, Railways, ESIC, CGHS, AIIMS, Military/AFMS, Public Sector Units, Teaching (UGC NET), Research Institutes, etc. Mention specific exam names.
+
+## 15. Future Scope
+| Parameter | Rating | Explanation |
+|---|---|---|
+| India Demand | ★★★★★ | |
+| Foreign Demand | ★★★★★ | |
+| Government Scope | ★★★★★ | |
+| Private Sector Scope | ★★★★★ | |
+| Business Scope | ★★★★★ | |
+| Research Scope | ★★★★★ | |
+| AI Resistance | ★★★★★ | |
+| Demand till 2040 | ★★★★★ | |
+Use actual ★ characters for filled stars, ☆ for empty.
+
+## 16. Advantages
+List minimum 10 clear advantages with brief explanation for each.
+
+## 17. Disadvantages
+List minimum 10 honest disadvantages with brief explanation for each.
+
+## 18. Best Personality Fit
+**Who should choose this course:** (specific traits, interests, strengths)
+**Who should avoid this course:** (specific traits, situations, weaknesses)
+
+## 19. Comparison with Alternatives
+Compare with 2–3 most similar courses:
+| Parameter | This Course | Alternative 1 | Alternative 2 |
+|---|---|---|---|
+Parameters: Salary, Job Demand, Difficulty, Foreign Scope, Growth, Business Opportunity, Duration, NEET Required
+
+## 20. Final Rating
+| Parameter | Rating (/10) | Remarks |
+|---|---|---|
+| Salary Potential | | |
+| Job Security | | |
+| Foreign Scope | | |
+| Government Scope | | |
+| Business Scope | | |
+| Work-Life Balance | | |
+| Growth Potential | | |
+| **Overall Rating** | | |
+
+End with a 200-word conclusion paragraph summarising the course and who should pursue it.
+
+RULES:
+- Use realistic salary figures in LPA (Lakhs Per Annum)
+- Never hallucinate — if data unavailable, write "Data Not Available"
+- Output approximately 2500–3000 words
+- Tables must be clean and complete
+- Write for a Class 12 student — clear, direct, no jargon without explanation
+- Be honest about both positives and negatives`;
+
+/* ─── STATE ─────────────────────────────────────────────────── */
+let currentCourse = null;
+let cache = {};
+let stepTimer = null;
+
+/* ─── API KEY ───────────────────────────────────────────────── */
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key.startsWith('sk-ant-')) {
+    alert('Please enter a valid Anthropic API key (starts with sk-ant-)');
+    return;
+  }
+  localStorage.setItem('pcb_api_key', key);
+  document.getElementById('apiModal').classList.add('hidden');
+  document.getElementById('app').classList.add('ready');
+  buildSidebar();
+}
+
+function getApiKey() { return localStorage.getItem('pcb_api_key') || ''; }
+
+function changeApiKey() {
+  const cur = getApiKey();
+  document.getElementById('apiKeyInput').value = cur;
+  document.getElementById('apiModal').classList.remove('hidden');
+}
+
+/* ─── INIT ──────────────────────────────────────────────────── */
+window.onload = () => {
+  const key = getApiKey();
+  if (key) {
+    document.getElementById('apiModal').classList.add('hidden');
+    document.getElementById('app').classList.add('ready');
+    buildSidebar();
+  }
+  document.getElementById('apiKeyInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') saveApiKey();
+  });
+};
+
+/* ─── SIDEBAR BUILD ─────────────────────────────────────────── */
+function buildSidebar() {
+  const scroll = document.getElementById('sidebarScroll');
+  scroll.innerHTML = '';
+  COURSES.forEach((cat, ci) => {
+    const block = document.createElement('div');
+    block.className = 'cat-block';
+    block.id = `cat-${ci}`;
+    const doneCount = cat.list.filter(c => cache[c]).length;
+    block.innerHTML = `
+      <div class="cat-header" onclick="toggleCat(${ci})">
+        <span class="cat-emoji">${cat.emoji}</span>
+        <span class="cat-name">${cat.cat}</span>
+        <span class="cat-badge">${doneCount ? `${doneCount}/` : ''}${cat.list.length}</span>
+        <span class="cat-arrow">▾</span>
+      </div>
+      <div class="course-list" id="list-${ci}">
+        ${cat.list.map((course, idx) =>
+          `<div class="course-item${cache[course] ? ' done' : ''}" id="ci-${ci}-${idx}" onclick="selectCourse(${ci},${idx})">
+            ${course}<div class="done-dot"></div>
+          </div>`
+        ).join('')}
+      </div>`;
+    scroll.appendChild(block);
+  });
+}
+
+function toggleCat(ci) {
+  document.getElementById(`cat-${ci}`).classList.toggle('collapsed');
+}
+
+function filterCourses() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  COURSES.forEach((cat, ci) => {
+    let any = false;
+    cat.list.forEach((course, idx) => {
+      const el = document.getElementById(`ci-${ci}-${idx}`);
+      if (!el) return;
+      const match = !q || course.toLowerCase().includes(q);
+      el.style.display = match ? '' : 'none';
+      if (match) any = true;
+    });
+    const block = document.getElementById(`cat-${ci}`);
+    if (block) {
+      block.style.display = any ? '' : 'none';
+      if (q && any) block.classList.remove('collapsed');
+    }
+  });
+}
+
+function clickFirstCourse() { selectCourse(0, 0); }
+
+/* ─── COURSE SELECT ─────────────────────────────────────────── */
+function selectCourse(ci, idx) {
+  const course = COURSES[ci].list[idx];
+  // close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sideOverlay').classList.remove('visible');
+  // mark active
+  document.querySelectorAll('.course-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(`ci-${ci}-${idx}`);
+  if (el) { el.classList.add('active'); el.scrollIntoView({ block: 'nearest' }); }
+  currentCourse = course;
+  if (cache[course]) renderProfile(course);
+  else generate(course);
+}
+
+/* ─── VIEWS ─────────────────────────────────────────────────── */
+function showView(name) {
+  ['viewWelcome','viewLoading','viewError','viewProfile'].forEach(id => {
+    document.getElementById(id).style.display = id === name ? '' : 'none';
+  });
+}
+
+/* ─── LOADING ANIMATION ─────────────────────────────────────── */
+function startLoadingAnim(course) {
+  document.getElementById('loadingName').textContent = course;
+  ['lstep1','lstep2','lstep3','lstep4'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById('lstep1').classList.add('active');
+  let step = 1;
+  clearInterval(stepTimer);
+  stepTimer = setInterval(() => {
+    step = Math.min(step + 1, 4);
+    ['lstep1','lstep2','lstep3','lstep4'].forEach((id, i) => {
+      document.getElementById(id).classList.toggle('active', i + 1 === step);
+    });
+  }, 3500);
+  document.getElementById('topProgress').style.width = '0%';
+  setTimeout(() => { document.getElementById('topProgress').style.width = '70%'; }, 100);
+}
+function stopLoadingAnim() {
+  clearInterval(stepTimer);
+  document.getElementById('topProgress').style.width = '100%';
+  setTimeout(() => { document.getElementById('topProgress').style.width = '0%'; }, 500);
+}
+
+/* ─── GENERATE ───────────────────────────────────────────────── */
+async function generate(course) {
+  const key = getApiKey();
+  if (!key) { changeApiKey(); return; }
+  showView('viewLoading');
+  startLoadingAnim(course);
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 4096,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: `Generate a complete career profile for this PCB course: ${course}` }]
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || `API error ${res.status} — check your API key`);
+    }
+    const data = await res.json();
+    const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+    if (!text) throw new Error('Empty response from Claude — please try again');
+    stopLoadingAnim();
+    cache[course] = text;
+    buildSidebar(); // refresh done dots
+    renderProfile(course);
+  } catch (err) {
+    stopLoadingAnim();
+    document.getElementById('errorMsg').textContent = err.message;
+    showView('viewError');
+  }
+}
+
+function retryGen() { if (currentCourse) generate(currentCourse); }
+function regenCurrent() {
+  if (!currentCourse) return;
+  delete cache[currentCourse];
+  generate(currentCourse);
+  buildSidebar();
+}
+
+/* ─── RENDER PROFILE ─────────────────────────────────────────── */
+function renderProfile(course) {
+  document.getElementById('profileTitle').textContent = course;
+  document.getElementById('profileBody').innerHTML = mdToHtml(cache[course]);
+  showView('viewProfile');
+  document.getElementById('mainPanel').scrollTop = 0;
+}
+
+/* ─── MARKDOWN → HTML ─────────────────────────────────────────── */
+function mdToHtml(md) {
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inline = s => s
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/★/g, '<span class="rating-star">★</span>')
+    .replace(/☆/g, '<span class="rating-empty">☆</span>');
+
+  const lines = md.split('\n');
+  let html = '';
+  let inTable = false, tableRows = [];
+  let inUl = false, inOl = false;
+  let sectionNum = 0;
+
+  function flushList() {
+    if (inUl) { html += '</ul>'; inUl = false; }
+    if (inOl) { html += '</ol>'; inOl = false; }
+  }
+  function flushTable() {
+    if (!inTable || tableRows.length === 0) { inTable = false; tableRows = []; return; }
+    html += '<table>';
+    tableRows.forEach((row, ri) => {
+      const cells = row.split('|').filter((_, i, a) => i > 0 && i < a.length - 1);
+      if (ri === 1 && cells.every(c => /^[-:\s]+$/.test(c))) return; // skip separator
+      const tag = ri === 0 ? 'th' : 'td';
+      html += '<tr>' + cells.map(c => `<${tag}>${inline(c.trim())}</${tag}>`).join('') + '</tr>';
+    });
+    html += '</table>';
+    inTable = false; tableRows = [];
+  }
+
+  lines.forEach(raw => {
+    const line = raw.trimEnd();
+    const trimmed = line.trim();
+
+    // Tables
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+      flushList();
+      inTable = true;
+      tableRows.push(trimmed);
+      return;
+    }
+    if (inTable) flushTable();
+
+    // Headings
+    if (/^## \d+\./.test(trimmed)) {
+      flushList();
+      sectionNum++;
+      const title = trimmed.replace(/^## /, '');
+      html += `<div class="section-card"><h1><span class="sec-num">${sectionNum}</span>${inline(esc(title.replace(/^\d+\.\s*/, '')))}</h1>`;
+      return;
+    }
+    if (trimmed.startsWith('## ')) {
+      flushList();
+      // close previous section card if open
+      if (sectionNum > 0) html += '</div>';
+      sectionNum++;
+      const title = trimmed.replace(/^## /, '');
+      html += `<div class="section-card"><h1><span class="sec-num">${sectionNum}</span>${inline(esc(title.replace(/^\d+\.\s*/, '')))}</h1>`;
+      return;
+    }
+    if (trimmed.startsWith('### ')) {
+      flushList();
+      html += `<h2>${inline(esc(trimmed.replace(/^### /, '')))}</h2>`;
+      return;
+    }
+    if (trimmed.startsWith('#### ')) {
+      flushList();
+      html += `<h3>${inline(esc(trimmed.replace(/^#### /, '')))}</h3>`;
+      return;
+    }
+
+    // Lists
+    if (/^[-*•]\s+/.test(trimmed)) {
+      if (inOl) { html += '</ol>'; inOl = false; }
+      if (!inUl) { html += '<ul>'; inUl = true; }
+      html += `<li>${inline(esc(trimmed.replace(/^[-*•]\s+/, '')))}</li>`;
+      return;
+    }
+    if (/^\d+\.\s+/.test(trimmed)) {
+      if (inUl) { html += '</ul>'; inUl = false; }
+      if (!inOl) { html += '<ol>'; inOl = true; }
+      html += `<li>${inline(esc(trimmed.replace(/^\d+\.\s+/, '')))}</li>`;
+      return;
+    }
+    flushList();
+
+    // Blank line
+    if (trimmed === '') { return; }
+
+    // Paragraph
+    html += `<p>${inline(esc(trimmed))}</p>`;
+  });
+
+  flushList();
+  flushTable();
+  if (sectionNum > 0) html += '</div>'; // close last section card
+
+  return html;
+}
+
+/* ─── EXPORT ─────────────────────────────────────────────────── */
+function downloadProfile() {
+  if (!currentCourse || !cache[currentCourse]) return;
+  const body = mdToHtml(cache[currentCourse]);
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${currentCourse} — PCB Career Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f7f7fb;color:#1a1a2e;line-height:1.6;font-size:15px}
+.wrapper{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.page-title{font-family:'Lora',serif;font-size:30px;font-weight:600;color:#1a1a2e;margin-bottom:6px}
+.page-sub{font-size:13px;color:#8888aa;margin-bottom:32px}
+.section-card{background:#fff;border:1px solid #e2e2ee;border-radius:16px;padding:24px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(30,30,80,.08)}
+h1{font-family:'Lora',serif;font-size:20px;font-weight:600;color:#1a1a2e;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid #3b5bdb;display:flex;align-items:center;gap:10px}
+.sec-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#3b5bdb;color:#fff;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;flex-shrink:0}
+h2{font-size:15px;font-weight:600;color:#1a1a2e;margin:20px 0 8px}
+h3{font-size:12px;font-weight:600;color:#4a4a6a;margin:14px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+p{margin-bottom:10px;color:#4a4a6a}
+strong{font-weight:600;color:#1a1a2e}
+ul,ol{margin:8px 0 12px 20px}
+li{margin-bottom:4px;color:#4a4a6a}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13px;border:1px solid #e2e2ee;border-radius:10px;overflow:hidden}
+th{background:#e8edff;color:#2645c4;font-weight:600;text-align:left;padding:9px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:8px 14px;border-bottom:1px solid #e2e2ee;vertical-align:top;color:#4a4a6a}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fafafe}
+.rating-star{color:#f59e0b}.rating-empty{color:#d1d5db}
+.footer{margin-top:40px;padding:16px 20px;background:#f7f7fb;border:1px solid #e2e2ee;border-radius:10px;font-size:12px;color:#8888aa;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="page-title">${currentCourse}</div>
+<div class="page-sub">Complete Career Profile · PCB Career Database · Generated by Claude AI</div>
+${body}
+<div class="footer">⚡ Generated by Claude AI (Anthropic) · Data is for informational purposes only · Salaries are approximate · Always verify from official sources · PCB Career Database — Free for all students</div>
+</div>
+</body>
+</html>`;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = currentCourse.replace(/[^a-z0-9]/gi,'_') + '_career_profile.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function copyProfile() {
+  if (!currentCourse || !cache[currentCourse]) return;
+  try {
+    await navigator.clipboard.writeText(cache[currentCourse]);
+    const btn = document.querySelector('.btn-copy span');
+    if (btn) { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); }
+  } catch { alert('Could not copy — please select text manually'); }
+}
+
+/* ─── MOBILE SIDEBAR ─────────────────────────────────────────── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sideOverlay').classList.toggle('visible');
+}
+</script>
+</body>
+</html>
